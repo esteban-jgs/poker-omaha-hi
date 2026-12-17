@@ -132,10 +132,10 @@ bool PokerTable::validationOfThreeBigBlindButton(int& actualUserBlind)
 
 bool PokerTable::validationOfThreePartsPotButton(int& actualUserBlind)
 {
-	if (actualUserBlind >= (pot / 2) / 2)
+	if (actualUserBlind >= pot * 3 / 4)
 	{
-		actualUserBlind -= (pot / 2) / 2;
-		pot += (pot / 2) / 2;
+		actualUserBlind -= pot * 3 / 4;
+		pot += pot * 3 / 4;
 
 		return true;
 	}
