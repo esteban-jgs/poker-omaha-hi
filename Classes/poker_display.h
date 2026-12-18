@@ -13,6 +13,7 @@ const float yCenter = 320.f;
 const float midCard = 2.f;
 
 const int LOAD_GAME_ERR = 10;
+const int LAST_ROUND = 4; // pre-flop, flop, turn y river
 
 class PokerDisplay
 {
@@ -20,6 +21,7 @@ private:
 	Text potNumber;
 	Text numberOfPlayer;
 	Text userBlind; 
+	Text resultText;
 	Font arial;
 	PokerTable* pokerTable;
 	Player** players;
@@ -89,4 +91,6 @@ public:
 	void drawPot(RenderWindow& gameWindow);
 	void showButtonPlayerHand(Vector2f clickPosition, Event userEvent);
 	void drawCommunityCards(RenderWindow& gameWindow);
+	bool isTheHandOver();
+	void drawResult(RenderWindow& gameWindow);
 };
