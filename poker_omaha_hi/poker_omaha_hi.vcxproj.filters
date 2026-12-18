@@ -42,36 +42,6 @@
     <ClCompile Include="winning_play.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
-    <ClCompile Include="royal_flush.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="high_card.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="poker.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="full_house.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="three_of_a_kind.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="two_pair.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="flush.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="pair.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="straight_flush.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="straight.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
     <ClCompile Include="..\Classes\menu.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
@@ -107,37 +77,7 @@
     <ClInclude Include="..\Classes\poker_table.h">
       <Filter>Archivos de encabezado\classes</Filter>
     </ClInclude>
-    <ClInclude Include="high_card.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="royal_flush.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
     <ClInclude Include="winning_play.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="poker.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="full_house.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="three_of_a_kind.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="two_pair.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="flush.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="straight_flush.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="pair.h">
-      <Filter>Archivos de encabezado\classes</Filter>
-    </ClInclude>
-    <ClInclude Include="straight.h">
       <Filter>Archivos de encabezado\classes</Filter>
     </ClInclude>
     <ClInclude Include="..\Classes\menu.h">
