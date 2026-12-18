@@ -20,15 +20,6 @@ Deck::Deck()
 		}
 	}
 }
-//NOTE:Eliminar Código comentado
-//Deck::~Deck()
-//{
-//	/*for (int i = 0; i < amountCards; i++) 
-//	{
-//		delete deck[i];
-//	}
-//	delete deck;*/
-//}
 
 void Deck::setDeck(Card** newDeck)
 {
@@ -49,21 +40,6 @@ int Deck::getAmountCards()
 {
 	return amountCards;
 }
-//NOTE:Eliminar Código comentado
-//void Deck::eraseAPosition(int index)
-//{
-//	// Eliminar la carta en la posici�n index
-//	delete deck[index];
-//
-//	// Mover todas las cartas despu�s de la posici�n index una posici�n hacia adelante
-//	for (int i = index; i < amountCards - 1; ++i)
-//	{
-//		deck[i] = deck[i + 1];
-//	}
-//
-//	// Reducir el tama�o del mazo en una carta
-//	amountCards--;
-//}
 
 Deck* Deck::eraseAPosition(int index)
 {
@@ -75,7 +51,7 @@ Deck* Deck::eraseAPosition(int index)
 	{
 		bool isSameCard = deck[i] == deck[index];
 
-		if (isSameCard)//NOTE:es mas sencillo de entender si niegan el if y hacen lo de abajo
+		if (isSameCard)
 		{
 			continue;
 		}
