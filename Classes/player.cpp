@@ -12,7 +12,7 @@ Player::Player(int aNumberPlayer, bool newIsActive, int aUserBlind, PlayerHand* 
 {
 	numberPlayer = aNumberPlayer;
 	isActive = newIsActive;
-	userBlind = userBlind;
+	userBlind = aUserBlind;
 	userHand = aUserHand;
 }
 
