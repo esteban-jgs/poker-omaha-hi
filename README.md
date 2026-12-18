@@ -8,11 +8,11 @@
   <img src="poker_omaha_hi/Images/poker_table.png" alt="Poker table used in the game" width="640" />
 </p>
 
-Omaha Hi poker table for 2 to 6 players on the same computer, written in C++ with SFML. It was a course project at Universidad Nacional de Costa Rica (UNA), built in January and February 2024 to practice object-oriented programming, inheritance and manual memory management.
+Omaha Hi poker table for 2 to 6 players on the same computer, written in C++ with SFML.
 
-The game interface is partly in Spanish.
+Built as a course project at Universidad Nacional de Costa Rica (UNA) to practice object-oriented programming, inheritance and manual memory management. The interface is partly in Spanish.
 
-## What it does
+## Features
 
 - Asks for the value of the blinds and the number of players.
 - Shuffles the 52-card deck and deals four cards to each player, with animation and sound.
@@ -25,7 +25,7 @@ The game interface is partly in Spanish.
 
 The classes that evaluate each hand (pair, flush, full house and so on) are written but not connected to the game yet, so the players decide who wins at the end.
 
-## How to run it
+## Getting started
 
 Requires Windows, Visual Studio 2022 with the C++ workload and [SFML 2.5.1](https://www.sfml-dev.org/download/sfml/2.5.1/) (Visual C++ 64-bit).
 
@@ -51,7 +51,7 @@ poker_omaha_hi/
 └── Images/            # cards, table and sound
 ```
 
-## Authors
+## Academic context
 
-- Jazmin Gamboa Chacon
-- Esteban Granados Sibaja
+- **Institution:** Universidad Nacional de Costa Rica, January and February 2024
+- **Authors:** Jazmin Gamboa Chacon and Esteban Granados Sibaja
