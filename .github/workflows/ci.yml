@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SFML
+        run: sudo apt-get update && sudo apt-get install -y libsfml-dev
+      - name: Build the game
+        run: g++ -std=c++14 -o game Classes/*.cpp poker_omaha_hi/*.cpp -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
+      - name: Test the hands
+        run: |
+          g++ -std=c++14 -o hands_test tests/winning_play_test.cpp poker_omaha_hi/winning_play.cpp Classes/card.cpp Classes/player_hand.cpp -lsfml-graphics -lsfml-window -lsfml-system
+          ./hands_test
