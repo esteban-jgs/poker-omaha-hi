@@ -5,7 +5,7 @@ Button::Button()
 	isAClick = false;
 
 	buttonFont = Font();
-	buttonFont.loadFromFile("ARIAL.ttf");
+	buttonFont.loadFromFile("ARIAL.TTF");
 
 	buttonShape = RectangleShape(Vector2f(190, 100));
 	
@@ -23,7 +23,7 @@ Button::Button()
 Button::Button(float newXPosition, float newYposition, string text)
 {
 	buttonFont = Font();
-	buttonFont.loadFromFile("ARIAL.ttf");
+	buttonFont.loadFromFile("ARIAL.TTF");
 
 	buttonShape = RectangleShape(Vector2f(190, 100));
 	buttonShape.setFillColor(Color::White);
