@@ -6,11 +6,6 @@ Deck::Deck()
 	int position = 0;
 
 	deck = new Card* [amountCards];
-	for (int i = 0; i < amountCards; i++) 
-	{
-		deck[i] = new Card();
-	}
-
 	for (int i = 0; i < NUMBER_OF_TYPES; i++)
 	{
 		for (int j = 0; j < NUMBER_OF_VALUES; j++)
@@ -43,22 +38,11 @@ int Deck::getAmountCards()
 
 Deck* Deck::eraseAPosition(int index)
 {
-	Deck* newDeck = new Deck();
-	newDeck->setAmountCards(amountCards - 1);
-	int increase = 0;
-
-	for (int i = 0; i < amountCards; i++)
+	for (int i = index; i < amountCards - 1; i++)
 	{
-		bool isSameCard = deck[i] == deck[index];
-
-		if (isSameCard)
-		{
-			continue;
-		}
-
-		newDeck->getDeck()[increase] = deck[i];
-		increase++;
+		deck[i] = deck[i + 1];
 	}
+	amountCards--;
 
-	return newDeck; 
+	return this;
 }

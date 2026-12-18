@@ -11,6 +11,11 @@ PokerDisplay::PokerDisplay()
 	menu = new Menu();
 	menu->loadMenuWindow();
 
+	if (menu->getNumPlayer() == 0)
+	{
+		exit(0); // cerraron el menu sin completar los datos
+	}
+
 	rows = menu->getNumPlayer();
 	columns = MAX_OF_USER_CARD;
 
@@ -55,7 +60,7 @@ PokerDisplay::PokerDisplay()
 
 void PokerDisplay::definingTextVariables()
 {
-	arial.loadFromFile("ARIAL.ttf");
+	arial.loadFromFile("ARIAL.TTF");
 
 	numberOfPlayer = Text("1", arial, 20);
 	numberOfPlayer.setFillColor(Color::White);
@@ -67,6 +72,11 @@ void PokerDisplay::definingTextVariables()
 	potNumber.setPosition(850.0f, 68.0f);
 	potNumber.setOutlineThickness(2.5f);
 	potNumber.setOutlineColor(Color::Black);
+
+	resultText = Text("", arial, 35);
+	resultText.setFillColor(Color::Yellow);
+	resultText.setOutlineThickness(2.5f);
+	resultText.setOutlineColor(Color::Black);
 
 	userBlind = Text("", arial, 20);
 	userBlind.setFillColor(Color::White);
@@ -125,13 +135,14 @@ void PokerDisplay::drawTheMethodsOnTheScreen(RenderWindow& gameWindow)
 	blinkingActualPlayerHand(gameWindow);
 	drawUserCards(gameWindow);
 	drawCommunityCards(gameWindow);
+	drawResult(gameWindow);
 	gameWindow.draw(bigBlindSprite);
 	gameWindow.draw(smallBlindSprite);
 }
 
 void PokerDisplay::drawUserCards(RenderWindow& gameWindow)
 {
-	if (showButtonIsBeingPressed) {
+	if (showButtonIsBeingPressed && !isTheHandOver()) {
 		pokerTable->drawActualPlayerHand(currentPlayersTurn, gameWindow);
 	}
 }
@@ -421,7 +432,7 @@ void PokerDisplay::dealCardsInRow(int& amountOfCardsToDraw, RenderWindow& gameWi
 
 void PokerDisplay::drawAllCardsDown(RenderWindow& gameWindow)
 {
-	if (!isDealerThrowingCards) {
+	if (!isDealerThrowingCards && !isTheHandOver()) {
 		for (int i = 0; i < rows; i++) {
 			for (int j = 0; j < columns; j++) {
 				if (currentPlayersTurn == i) {
@@ -436,7 +447,7 @@ void PokerDisplay::drawAllCardsDown(RenderWindow& gameWindow)
 void PokerDisplay::blinkingActualPlayerHand(RenderWindow& gameWindow)
 {
 
-	if (!isDealerThrowingCards && !showButtonIsBeingPressed) {
+	if (!isDealerThrowingCards && !showButtonIsBeingPressed && !isTheHandOver()) {
 		bool isWhite = true;
 		if (clock.getElapsedTime() > seconds(1.0f)) {
 			isWhite = !isWhite;
@@ -456,7 +467,7 @@ void PokerDisplay::defineBingAndSmallBling()
 	if (!bigBlindTexture.loadFromFile("Images/token.jpg") ||
 		!smallBlindTexture.loadFromFile("Images/small_blind.png"))
 	{
-		cerr << "Error al cargar las im�genes de las blinds." << endl;
+		cerr << "Error al cargar las imagenes de las blinds." << endl;
 		return;
 	}
 
@@ -487,7 +498,7 @@ void PokerDisplay::preFlopActionButtons(Vector2f clickPosition)
 
 void PokerDisplay::postFlopActionButtons(Vector2f clickPosition)
 {
-	if (gameRound < 4 && gameRound != 0)
+	if (!isTheHandOver())
 	{
 		for (int i = 0; i < BETS_AMOUNT; i++)
 		{
@@ -511,7 +522,33 @@ void PokerDisplay::turnChange()
 		}
 		currentPlayersTurn = 0;
 		gameRound++;
+
+		if (isTheHandOver())
+		{
+			resultText.setString(pokerTable->payTheWinners());
+			resultText.setPosition(960.f - resultText.getLocalBounds().width / 2.f, 250.f);
+		}
 	}
+}
+
+bool PokerDisplay::isTheHandOver()
+{
+	return gameRound >= LAST_ROUND;
+}
+
+// Al terminar se muestran las cartas de todos y quien gano
+void PokerDisplay::drawResult(RenderWindow& gameWindow)
+{
+	if (!isTheHandOver())
+	{
+		return;
+	}
+
+	for (int i = 0; i < rows; i++)
+	{
+		pokerTable->drawActualPlayerHand(i, gameWindow);
+	}
+	gameWindow.draw(resultText);
 }
 
 void PokerDisplay::drawPot(RenderWindow& gameWindow)

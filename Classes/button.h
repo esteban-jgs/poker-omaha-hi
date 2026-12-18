@@ -1,5 +1,5 @@
 #pragma once
-#include"menu.h";
+#include"menu.h"
 
 class Button
 {
@@ -25,20 +25,5 @@ public:
 	void buttonShowCards();
 	void drawButton(RenderWindow& window); 
 	void setButtonColor(Color color);
-	bool isTheMouseOverButton(Vector2f clickPosition); 
-	
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	bool isTheMouseOverButton(Vector2f clickPosition);
 };

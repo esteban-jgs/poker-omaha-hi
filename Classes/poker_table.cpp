@@ -16,6 +16,7 @@ PokerTable::PokerTable(int aBigBlind, int aNumberOfPlayers)
 		players[i] = new Player(aBigBlind);
 	}
 
+	chargeTheBlinds();
 
 	dealer->shuffleDeck(deck);
 	dealer->setCommunityCards(deck);
@@ -106,6 +107,61 @@ Deck* PokerTable::getDeck()
 Player** PokerTable::getPlayers()
 {
 	return players;
+}
+
+// El primer jugador pone la ciega pequena y el segundo la grande
+void PokerTable::chargeTheBlinds()
+{
+	players[0]->setUserBlind(players[0]->getUserBlind() - smallBlind);
+	players[1]->setUserBlind(players[1]->getUserBlind() - bigBlind);
+	pot = smallBlind + bigBlind;
+}
+
+// Reparte el pozo entre las mejores manos de los jugadores activos y devuelve el resultado
+string PokerTable::payTheWinners()
+{
+	HandResult best = { -1, "" };
+	vector<int> winners;
+
+	for (int i = 0; i < numberOfPlayers; i++)
+	{
+		if (!players[i]->getIsActive())
+		{
+			continue;
+		}
+
+		HandResult result = WinningPlay::getBestPlay(players[i]->getUserHand()->getHand(), dealer->getCommunityCards());
+
+		if (result.score > best.score)
+		{
+			best = result;
+			winners.clear();
+		}
+		if (result.score == best.score)
+		{
+			winners.push_back(i);
+		}
+	}
+
+	if (winners.empty())
+	{
+		return "NADIE GANA: TODOS SE SALIERON";
+	}
+
+	int prize = pot / (int)winners.size();
+	int remainder = pot % (int)winners.size();
+	string text = winners.size() == 1 ? "GANA EL JUGADOR" : "EMPATE: JUGADORES";
+
+	for (int winner : winners)
+	{
+		// Si no se puede dividir exacto, lo que sobra es del primero
+		players[winner]->setUserBlind(players[winner]->getUserBlind() + prize + remainder);
+		remainder = 0;
+		text += " " + to_string(winner + 1);
+	}
+
+	pot = 0;
+	return text + " CON " + best.name;
 }
 
 void PokerTable::dealCardsToThePlayers()
@@ -242,7 +298,7 @@ void PokerTable::createAHistoryRanking()
 	string historyRankingName = "PokerHistory_Code_" + to_string(randNumber) + ".txt";
 
 	file.tryAndCatchOfSaveFile(historyRankingName, convertHandsToText(), dealerCardsTextSize);
-	file.tryAndCatchOfLoadAddText(historyRankingName, convertCommunityCardsToText(), dealerCardsTextSize);
+	file.tryAndCatchOfLoadAddText(historyRankingName, convertCommunityCardsToText(), playersCardsTextSize);
 }
 
 void PokerTable::preFloatIncreaseThePot(int index, int& actualUserBlind, int actualUser)

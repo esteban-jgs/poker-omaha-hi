@@ -39,18 +39,10 @@ void Dealer::shuffleDeck(Deck*& deck)
 {
 	srand(time(NULL));
 
-	int sizeDeck = deck->getAmountCards();
-	Deck* randomDeck = new Deck;
-
-	for (int i = 0; i < sizeDeck; i++)
+	for (int i = deck->getAmountCards() - 1; i > 0; i--)
 	{
-		int index = rand() % deck->getAmountCards();
-		randomDeck->getDeck()[i] = deck->getDeck()[index];
-		deck = deck->eraseAPosition(index);
+		swap(deck->getDeck()[i], deck->getDeck()[rand() % (i + 1)]);
 	}
-
-	delete deck;
-	deck = randomDeck;
 }
 
 void Dealer::getPlayerCards(Player**& players, int amountOfPlayers, Deck*& pokerTableDeck)
