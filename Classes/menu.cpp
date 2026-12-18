@@ -168,8 +168,7 @@ void Menu::inputText(bool isEnteringText)
 
 void Menu::checkWhenUserPressEnter(RenderWindow& window)
 {
-	if (userEvent.type == Event::TextEntered && userEvent.text.unicode == '
-')
+	if (userEvent.type == Event::TextEntered && userEvent.text.unicode == '\r')
 	{
 		string textValues = userText.getString();
 
