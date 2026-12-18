@@ -1,5 +1,6 @@
 # Omaha Hi Poker
 
+[![CI](https://github.com/esteban-jgs/poker-omaha-hi/actions/workflows/ci.yml/badge.svg)](https://github.com/esteban-jgs/poker-omaha-hi/actions/workflows/ci.yml)
 ![C++](https://img.shields.io/badge/C%2B%2B-00599C?logo=cplusplus&logoColor=white)
 ![SFML 2.5.1](https://img.shields.io/badge/SFML-2.5.1-8CC445?logo=sfml&logoColor=white)
 ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6)
@@ -14,16 +15,17 @@ Built as a course project at Universidad Nacional de Costa Rica (UNA) to practic
 
 ## Features
 
-- Asks for the value of the blinds and the number of players.
+- Asks for the value of the blinds and the number of players, and charges the small and big blind to the first two.
 - Shuffles the 52-card deck and deals four cards to each player, with animation and sound.
 - Plays by turns: 3 BB, half pot, full pot or all in before the flop, and half pot, three quarters or all in after it. Players can also leave the hand and rejoin it.
 - Reveals the flop, the turn and the river as the rounds go by.
 - Keeps every hand face down; the player in turn holds the **Show** button to see their cards.
 - Updates the pot and the chips of each player after every bet.
+- Finds the winner after the river, using exactly two cards from the hand and three from the table. It breaks ties with the remaining cards and splits the pot when two hands are equal.
 
 ## Current scope
 
-The classes that evaluate each hand (pair, flush, full house and so on) are written but not connected to the game yet, so the players decide who wins at the end.
+The program plays one hand each time it runs. Bets are fixed amounts, so players do not need to match the previous bet and there are no side pots.
 
 ## Getting started
 
@@ -46,9 +48,9 @@ Classes/               # game model and interface
 └── menu, button       # initial menu and buttons
 poker_omaha_hi/
 ├── poker_omaha_hi.cpp # entry point
-├── winning_play       # base class of the hand evaluators
-├── pair, flush, ...   # one class per hand
+├── winning_play       # one class per hand (pair, flush...) and the search for the best one
 └── Images/            # cards, table and sound
+tests/                 # tests of the hands
 ```
 
 ## Academic context
