@@ -2,6 +2,7 @@
 #include"dealer.h"
 #include"player.h"
 #include"menu.h"
+#include<vector>
 
 #include"../poker_omaha_hi/winning_play.h"
 #include"../poker_omaha_hi/file_manager.h"
@@ -43,7 +44,8 @@ public:
 	Player** getPlayers();
 
 	void dealCardsToThePlayers();
-
+	void chargeTheBlinds();
+	string payTheWinners();
 
 	bool validationOfThreeBigBlindButton(int& actualUserBlind);
 	bool validationOfThreePartsPotButton(int& actualUserBlind);
