@@ -101,7 +101,7 @@ void Menu::drawRectangle()
 void Menu::addText()
 {
 
-	if (!font.loadFromFile("ARIAL.ttf"))
+	if (!font.loadFromFile("ARIAL.TTF"))
 	{
 		cerr << "Error al cargar la fuente" << std::endl;
 		return;
@@ -168,9 +168,15 @@ void Menu::inputText(bool isEnteringText)
 
 void Menu::checkWhenUserPressEnter(RenderWindow& window)
 {
-	if (userEvent.text.unicode == '\r')
+	if (userEvent.type == Event::TextEntered && userEvent.text.unicode == '
+')
 	{
 		string textValues = userText.getString();
+
+		if (textValues.empty() || stoi(textValues) == 0)
+		{
+			return;
+		}
 
 		if (isBlindBeingEntered) {
 
