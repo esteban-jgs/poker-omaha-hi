@@ -101,7 +101,7 @@ void Menu::drawRectangle()
 void Menu::addText()
 {
 
-	if (!font.loadFromFile("ARIAL.TTF"))
+	if (!font.loadFromFile("C:/Windows/Fonts/arial.ttf"))
 	{
 		cerr << "Error al cargar la fuente" << std::endl;
 		return;
