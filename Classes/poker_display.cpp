@@ -60,7 +60,7 @@ PokerDisplay::PokerDisplay()
 
 void PokerDisplay::definingTextVariables()
 {
-	arial.loadFromFile("ARIAL.TTF");
+	arial.loadFromFile("C:/Windows/Fonts/arial.ttf");
 
 	numberOfPlayer = Text("1", arial, 20);
 	numberOfPlayer.setFillColor(Color::White);
