@@ -6,7 +6,7 @@
 ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6)
 
 <p align="center">
-  <img src="poker_omaha_hi/Images/poker_table.png" alt="Poker table used in the game" width="640" />
+  <img src="docs/screenshot.jpg" alt="End of a hand with the cards of every player and the winner" width="720" />
 </p>
 
 Omaha Hi poker table for 2 to 6 players on the same computer, written in C++ with SFML.
